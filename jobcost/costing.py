@@ -219,7 +219,7 @@ def forecast_trade(
         return estimate, "no-cost"
     if pct >= 1:
         return actual, "complete"
-    if pct < min_progress:
+    if pct <= 0 or pct < min_progress:
         remaining = estimate * Decimal(str(1 - pct))
         return cents(actual + remaining), "early"
     return cents(actual / Decimal(str(pct))), "earned-value"
