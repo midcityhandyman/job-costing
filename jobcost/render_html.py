@@ -226,7 +226,7 @@ def render_html(portfolio: Portfolio, issues: list[Issue] | None = None, title: 
 <main>
 <h1>{escape(title)}</h1>
 <p class="sub">Data through {portfolio.as_of or "n/a"}. Default target margin
-  {pct(portfolio.settings.target_margin, 0)}. Synthetic demo data.</p>
+  {pct(portfolio.settings.target_margin, 0)}.</p>
 <div class="cards">{card_html}</div>
 
 <h2>Jobs</h2>
