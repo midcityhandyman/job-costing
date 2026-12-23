@@ -131,7 +131,10 @@ def normalize_cost_type(text: str) -> str:
 
 
 def _cents(value: Decimal) -> Decimal:
-    return value.quantize(CENT)
+    try:
+        return value.quantize(CENT)
+    except InvalidOperation:
+        raise ValueError(f"amount is too large: {value}") from None
 
 
 # ------------------------------------------------------------------ file reader
